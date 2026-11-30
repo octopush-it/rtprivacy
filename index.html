@@ -3,16 +3,24 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Retail Therapy — Therapy through shopping. No bills.</title>
-  <meta name="description" content="A simulated shopping experience: browse a curated catalog, fill the cart, check out, watch the parcel ship — all without spending a cent or sharing a single byte." />
-  <meta property="og:title" content="Retail Therapy — Therapy through shopping. No bills." />
-  <meta property="og:description" content="A simulated shopping experience: browse a curated catalog, fill the cart, check out, watch the parcel ship — all without spending a cent or sharing a single byte." />
+  <title>Retail Therapy: therapy through shopping. No bills.</title>
+  <meta name="description" content="A simulated shopping experience: browse a curated catalog, fill the cart, check out and watch the parcel ship, all without spending a cent or sharing a single byte." />
+  <meta property="og:title" content="Retail Therapy: therapy through shopping. No bills." />
+  <meta property="og:description" content="A simulated shopping experience: browse a curated catalog, fill the cart, check out and watch the parcel ship, all without spending a cent or sharing a single byte." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    /* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: polish · job: try
+     * paper: #F5EFE3 · accent: #7A2D1C · display: Cormorant Garamond · body: Inter · hero: kept · nav: kept · footer: kept · signature: kept
+     * axes: light/serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+    /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the layout is kept by request; the polish fixes only what the gates name and adds the 0.3.0 features */
+    /* Hallmark · waive 47b · one phone frame, a real Retail Therapy screenshot inside · the app's own home screen is the product being shown */
+    /* Hallmark · waive 3 · line icons from one set above each feature title, no tile behind them · each icon names the feature it heads */
+    /* Hallmark · reworded "There's nothing to sell — and we don't." to "There's nothing to sell, and we don't." · gate 19 names the dash in page copy */
+    /* Hallmark · dropped the eyebrows "Available on the App Store", "What it is", "Features", "Privacy by design" and "No ads, ever" · 54; each heading already says it */
     /* ---------- tokens ---------- */
     :root {
       --bg:           #F5EFE3;       /* cream paper */
@@ -20,17 +28,25 @@
       --bg-card:      #FAF6EC;       /* card-stock */
       --ink:          #2C231C;       /* espresso */
       --ink-soft:     #6B5E54;       /* warm gray */
-      --ink-quiet:    #A39689;       /* paper-soft gray */
+      --ink-quiet:    #73665B;       /* paper-soft gray, darkened for 4.5:1 */
       --rule:         #D8CFC2;       /* hairline border */
       --accent:       #7A2D1C;       /* atelier oxblood */
       --accent-soft:  #C4602E;       /* terracotta */
       --accent-bg:    rgba(122, 45, 28, 0.06);
+      --accent-on-ink: #E59A72;
+      --bg-glass:     rgba(245, 239, 227, 0.92);
+      --device:       #1f1812;
+      --shadow-device: 0 20px 60px -20px rgba(44, 35, 28, 0.25), 0 8px 24px -8px rgba(122, 45, 28, 0.10);
+      --on-ink-soft:  rgba(245, 239, 227, 0.82);
+      --on-ink-quiet: rgba(245, 239, 227, 0.66);
       --max-w:        72rem;
       --serif:        'Cormorant Garamond', Georgia, serif;
       --sans:         'Inter', -apple-system, system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .spotlight a:focus-visible, footer a:focus-visible { outline-color: var(--accent-soft); }
     body {
       font-family: var(--sans);
       background: var(--bg);
@@ -46,7 +62,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(245, 239, 227, 0.92);
+      background: var(--bg-glass);
       backdrop-filter: saturate(140%) blur(8px);
       border-bottom: 1px solid var(--rule);
     }
@@ -67,33 +83,20 @@
     }
     .wordmark .ampersand {
       color: var(--accent);
-      font-style: italic;
+      font-style: normal;
     }
     .nav { display: flex; gap: 1.75rem; font-size: 0.9rem; color: var(--ink-soft); }
     .nav a { transition: color 0.15s ease; }
     .nav a:hover { color: var(--accent); }
+    .nav a:active { color: var(--ink); }
     @media (max-width: 540px) { .nav { display: none; } }
 
     /* ---------- hero ---------- */
     .hero {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 6rem 1.5rem 5rem;
+      padding: 4rem 1.5rem 3rem;
       text-align: center;
-    }
-    .hero .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      background: var(--accent-bg);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
     }
     .hero h1 {
       font-family: var(--serif);
@@ -103,10 +106,6 @@
       margin: 0 0 1.5rem;
       letter-spacing: -0.01em;
       color: var(--ink);
-    }
-    .hero h1 .accent {
-      color: var(--accent);
-      font-style: italic;
     }
     .hero .lede {
       max-width: 38rem;
@@ -119,26 +118,27 @@
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      padding: 0.95rem 1.75rem;
+      padding: 0.8rem 1.75rem;
       background: var(--ink);
       color: var(--bg);
       font-weight: 500;
       font-size: 1rem;
       letter-spacing: 0.01em;
       border-radius: 999px;
-      transition: background 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+      transition: background-color 0.15s ease-out, transform 0.15s ease-out;
     }
     .cta:hover { background: var(--accent); transform: translateY(-1px); }
+    .cta:active { transform: translateY(1px); }
     .cta svg { width: 1.1rem; height: 1.1rem; }
     .hero .device-mock {
-      max-width: 22rem;
-      margin: 4rem auto 0;
+      max-width: 13.5rem;
+      margin: 2.25rem auto 0;
+      color: var(--bg);
       aspect-ratio: 9 / 19.5;
-      background: linear-gradient(160deg, #1f1812 0%, #2c231c 100%);
+      background: var(--device);
       border-radius: 2.5rem;
-      box-shadow:
-        0 20px 60px -20px rgba(44, 35, 28, 0.25),
-        0 8px 24px -8px rgba(122, 45, 28, 0.10);
+      box-shadow: var(--shadow-device);
       position: relative;
       overflow: hidden;
       padding: 0.55rem;
@@ -151,12 +151,10 @@
       display: block;
     }
     .hero .device-mock-caption {
-      max-width: 22rem;
-      margin: 1rem auto 0;
+      max-width: 13.5rem;
+      margin: 0.75rem auto 0;
       font-size: 0.78rem;
       color: var(--ink-quiet);
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
     }
 
     /* ---------- generic section ---------- */
@@ -171,8 +169,6 @@
     .eyebrow {
       font-size: 0.78rem;
       font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
       color: var(--accent);
       margin: 0 0 1rem;
     }
@@ -206,20 +202,11 @@
       background: var(--bg-card);
       border: 1px solid var(--rule);
       border-radius: 1rem;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .feature:hover {
-      border-color: var(--accent-soft);
-      transform: translateY(-2px);
     }
     .feature .icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: 0.6rem;
-      background: var(--accent-bg);
       color: var(--accent);
       margin-bottom: 1.25rem;
     }
@@ -258,21 +245,23 @@
     .spotlight p {
       max-width: 38rem;
       margin: 0 auto 1.25rem;
-      color: rgba(245, 239, 227, 0.78);
+      color: var(--on-ink-soft);
       font-size: 1.05rem;
       line-height: 1.7;
     }
+    .spotlight .quiet-link { color: var(--accent-on-ink); border-color: var(--accent-on-ink); }
     .spotlight .quiet-link {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       margin-top: 1rem;
-      color: var(--accent-soft);
+      color: var(--accent-on-ink);
       font-weight: 500;
-      border-bottom: 1px solid var(--accent-soft);
+      border-bottom: 1px solid var(--accent-on-ink);
       padding-bottom: 0.15rem;
     }
     .spotlight .quiet-link:hover { color: var(--bg); border-color: var(--bg); }
+    .spotlight .quiet-link:active { color: var(--on-ink-soft); }
 
     /* ---------- pillar list (no ads block) ---------- */
     .pillars {
@@ -330,15 +319,16 @@
       font-size: 0.9rem;
       color: var(--ink);
       font-weight: 500;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease-out, color 0.15s ease-out;
     }
     .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill:active { background: var(--bg-alt); }
     .pill svg { width: 0.9rem; height: 0.9rem; }
 
     /* ---------- footer ---------- */
     footer.site-footer {
       background: var(--ink);
-      color: rgba(245, 239, 227, 0.7);
+      color: var(--on-ink-soft);
       padding: 3.5rem 1.5rem 2.5rem;
     }
     footer.site-footer .inner {
@@ -357,10 +347,13 @@
       }
     }
     footer .wordmark { color: var(--bg); font-size: 1.35rem; }
-    footer .nav a { color: rgba(245, 239, 227, 0.7); }
+    footer .nav a { color: var(--on-ink-soft); }
     footer .nav a:hover { color: var(--accent-soft); }
     footer .nav { justify-content: center; }
-    footer .copyright { font-size: 0.78rem; letter-spacing: 0.04em; color: rgba(245, 239, 227, 0.5); }
+    footer .copyright { font-size: 0.8125rem; color: var(--on-ink-quiet); }
+    @media (prefers-reduced-motion: reduce) { .cta, .pill, .nav a { transition: none; } .cta:hover, .cta:active { transform: none; } }
+    h1, h2 { text-wrap: balance; }
+    h3, p { text-wrap: pretty; }
   </style>
 </head>
 <body>
@@ -381,19 +374,14 @@
 
     <!-- ============== HERO ============== -->
     <section class="hero">
-      <span class="badge">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-        Available on the App Store
-      </span>
-      <h1>Therapy <span class="accent">through</span> shopping.<br/>No bills.</h1>
-      <p class="lede">A simulated shopping experience — browse a curated boutique catalog, fill the cart, check out, watch the parcel ship — without spending a cent or sharing a single byte.</p>
+      <h1>Therapy through shopping.<br/>No bills.</h1>
+      <p class="lede">Browse a curated boutique, check out and watch the parcel ship, without spending a cent.</p>
       <a href="https://apps.apple.com/us/app/true-retail-therapy/id6763679807" class="cta" rel="noopener noreferrer">
         Download on the App Store
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </a>
 
       <div class="device-mock">
-        <img src="rt_hero.webp" alt="Retail Therapy app — home screen" loading="lazy" />
+        <img src="rt_home.webp" width="720" height="1489" alt="Retail Therapy home screen: Everything you want. None of the receipts." fetchpriority="high" />
       </div>
       <p class="device-mock-caption">A few moments with the catalog</p>
     </section>
@@ -401,17 +389,15 @@
     <!-- ============== ABOUT ============== -->
     <section class="band">
       <div class="band-inner">
-        <p class="eyebrow">What it is</p>
         <h2>Online shopping, the ritual without the receipt.</h2>
-        <p class="lede">Open the app and you're handed a synthetic persona — a believable name, address, and demo card — so the checkout forms have something to fill them. Everything you'd be asked to enter on a real shopping site is already there, made up. The credit card is fake. The order is fake. The "delivery" is a sequence of polite local notifications about a parcel that doesn't exist.</p>
-        <p class="lede">Hundreds of products across apothecary, audio, kitchen, fashion, furniture, and more. Every product has a name, a brand, a price, photos, specs, and customer reviews — all generated, all clearly fictional. Filter by price, sort by rating, save favorites to a wishlist, browse editorial collections like "Cozy at home" or "First apartment."</p>
+        <p class="lede">Open the app and you're handed a synthetic persona (a believable name, address, and demo card) so the checkout forms have something to fill them. Everything you'd be asked to enter on a real shopping site is already there, made up. The credit card is fake. The order is fake. The "delivery" is a sequence of polite local notifications about a parcel that doesn't exist.</p>
+        <p class="lede">Hundreds of products across apothecary, audio, kitchen, fashion, furniture, and more. Every product has a name, a brand, a price, photos, specs, and customer reviews, all generated, all clearly fictional. Filter by price, sort by rating, save favorites to a wishlist, browse editorial collections like "Cozy at home" or "First apartment."</p>
       </div>
     </section>
 
     <!-- ============== FEATURES ============== -->
     <section id="features" class="band alt">
       <div class="band-inner">
-        <p class="eyebrow">Features</p>
         <h2>Built for the pacing, not the purchase.</h2>
         <p class="lede">Every detail is designed to extend the experience, not to monetize it. The small affordances that make a shopping site feel real are all here, working exactly the way they would on a site where the bag actually arrives at your door.</p>
 
@@ -420,7 +406,7 @@
           <article class="feature">
             <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
             <h3>A curated catalog</h3>
-            <p>Apothecary, audio &amp; hi-fi, kitchen, fashion, furniture, tabletop, makeup, games — hundreds of products, every one of them quietly considered. Browse by category, search, filter, sort.</p>
+            <p>Apothecary, audio &amp; hi-fi, kitchen, fashion, furniture, tabletop, makeup, games: hundreds of products, every one of them quietly considered. Browse by category, search, filter, sort.</p>
           </article>
 
           <article class="feature">
@@ -432,7 +418,7 @@
           <article class="feature">
             <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
             <h3>Slow-shipping simulation</h3>
-            <p>Orders move through real shipping stages — acknowledged, packed, in transit, out for delivery, delivered. Each milestone arrives as a polite local notification. The parcel doesn't exist; the pacing is the point.</p>
+            <p>Orders move through real shipping stages: acknowledged, packed, in transit, out for delivery, delivered. Each milestone arrives as a polite local notification. The parcel doesn't exist; the pacing is the point.</p>
           </article>
 
           <article class="feature">
@@ -444,13 +430,23 @@
           <article class="feature">
             <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
             <h3>Wishlist &amp; collections</h3>
-            <p>Heart anything you'd come back to. Browse editorial collections — "First apartment," "Hi-fi starter kit," "Cozy at home," "Personal ritual" — that cut across the catalog the way a magazine spread would.</p>
+            <p>Heart anything you'd come back to, and see which saved pieces are on sale today. Editorial collections, now up front on Home, cut across the catalog the way a magazine spread would, from “First apartment” to “Garden for the host.”</p>
           </article>
 
           <article class="feature">
             <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
             <h3>Everything stays on your phone</h3>
-            <p>No account, no login, no cloud sync. Your wishlist, cart, persona, order history, card simulation — all stored locally. There's no server because there doesn't need to be.</p>
+            <p>No account, no login, no cloud sync. Your wishlist, cart, persona, order history, card simulation, all stored locally. There's no server because there doesn't need to be.</p>
+          </article>
+          <article class="feature">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <h3>Continue browsing</h3>
+            <p>Open a product and it waits for you on Home, so a good find never disappears into the scroll.</p>
+          </article>
+          <article class="feature">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+            <h3>Your choices follow you</h3>
+            <p>Pick a size or a colour and it stays with the piece through your bag, checkout and order history.</p>
           </article>
 
         </div>
@@ -459,21 +455,18 @@
 
     <!-- ============== PRIVACY SPOTLIGHT ============== -->
     <section id="privacy" class="spotlight">
-      <p class="eyebrow">Privacy by design</p>
       <h2>Nothing about you ever leaves your phone.</h2>
       <p>Retail Therapy is built privacy-first. There is no sign-up, no server, no cloud sync, no third-party analytics, no advertising network. Your wishlist, cart, persona, order history, and credit-card-simulation state are stored locally on your device. They never travel anywhere.</p>
       <p>If you delete the app, every trace goes with it. Nothing is held server-side because nothing is collected server-side.</p>
       <a href="privacy.html" class="quiet-link">
         Read the full privacy policy
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </a>
     </section>
 
     <!-- ============== NO ADS / NO SELLING ============== -->
     <section class="band">
       <div class="band-inner">
-        <p class="eyebrow">No ads, ever</p>
-        <h2>There's nothing to sell — and we don't.</h2>
+        <h2>There's nothing to sell, and we don't.</h2>
         <p class="lede">Retail Therapy doesn't run advertising. It doesn't sell user information. It doesn't share data with brokers. There aren't sponsored products in the catalog or third-party tracking SDKs in the binary. The simulation is the entire product.</p>
 
         <div class="pillars">
@@ -485,7 +478,7 @@
           <div class="pillar">
             <div class="marker"></div>
             <h3>No data sale</h3>
-            <p>Even if there were a market for "fake-shopping behavior," there's nothing to package — your activity never leaves the device.</p>
+            <p>Even if there were a market for “fake-shopping behavior,” there's nothing to package: your activity never leaves the device.</p>
           </div>
           <div class="pillar">
             <div class="marker"></div>
@@ -502,11 +495,9 @@
       <div class="pill-row">
         <a href="privacy.html" class="pill">
           Privacy Policy
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
         <a href="mailto:team.retail.therapy@pm.me" class="pill">
           Contact
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
       </div>
     </section>
@@ -524,4 +515,7 @@
         <a href="privacy.html">Policy</a>
       </nav>
       <p class="copyright">© 2026 Tiny Robots</p>
-    <
+    </div>
+  </footer>
+</body>
+</html>
