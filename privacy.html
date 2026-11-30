@@ -12,17 +12,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    /* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: polish · copy: verbatim
+     * paper: #F5EFE3 · accent: #7A2D1C · display: Cormorant Garamond · body: Inter · hero: Banner (/privacy) · nav: kept · footer: kept · signature: kept
+     * axes: light/serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+    /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a privacy policy keeps its layout and every word; only the gates' fixes land */
+    /* Hallmark · dropped the "Privacy Policy" label over the title · 54, the eyebrow; the title already says it */
     :root {
       --bg:           #F5EFE3;
       --bg-alt:       #EDE5D4;
       --bg-card:      #FAF6EC;
       --ink:          #2C231C;
       --ink-soft:     #6B5E54;
-      --ink-quiet:    #A39689;
+      --ink-quiet:    #73665B;
       --rule:         #D8CFC2;
       --accent:       #7A2D1C;
       --accent-soft:  #C4602E;
       --accent-bg:    rgba(122, 45, 28, 0.06);
+      --accent-on-ink: #E59A72;
+      --bg-glass:     rgba(245, 239, 227, 0.92);
+      --on-ink-soft:  rgba(245, 239, 227, 0.82);
+      --on-ink-quiet: rgba(245, 239, 227, 0.66);
       --max-w:        46rem;
       --serif:        'Cormorant Garamond', Georgia, serif;
       --sans:         'Inter', -apple-system, system-ui, sans-serif;
@@ -41,7 +50,7 @@
 
     .site-header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(245, 239, 227, 0.92);
+      background: var(--bg-glass);
       backdrop-filter: saturate(140%) blur(8px);
       border-bottom: 1px solid var(--rule);
     }
@@ -56,7 +65,7 @@
       color: var(--ink);
       font-weight: 500;
     }
-    .wordmark .ampersand { color: var(--accent); font-style: italic; }
+    .wordmark .ampersand { color: var(--accent); font-style: normal; }
     .nav { display: flex; gap: 1.75rem; font-size: 0.9rem; color: var(--ink-soft); }
     .nav a { color: var(--ink-soft); transition: color 0.15s ease; }
     .nav a:hover { color: var(--accent); text-decoration: none; }
@@ -68,14 +77,6 @@
       padding: 4.5rem 1.5rem 5rem;
     }
 
-    .page-eyebrow {
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 1rem;
-    }
     h1 {
       font-family: var(--serif);
       font-size: clamp(2.25rem, 5vw, 3.25rem);
@@ -124,7 +125,7 @@
       margin: 2rem 0;
       padding: 1.5rem 1.75rem;
       background: var(--bg-card);
-      border-left: 3px solid var(--accent);
+      border: 1px solid var(--rule);
       border-radius: 0.4rem;
     }
     .callout p { margin: 0; color: var(--ink); }
@@ -136,18 +137,15 @@
     }
 
     .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
       margin-top: 3rem;
       font-size: 0.95rem;
       font-weight: 500;
     }
-    .back-link svg { width: 0.95rem; height: 0.95rem; transform: rotate(180deg); }
+    .back-link a { text-decoration: underline; text-underline-offset: 0.2em; }
 
     footer.site-footer {
       background: var(--ink);
-      color: rgba(245, 239, 227, 0.7);
+      color: var(--on-ink-soft);
       padding: 3.5rem 1.5rem 2.5rem;
     }
     footer.site-footer .inner {
@@ -164,9 +162,16 @@
     }
     footer .wordmark { color: var(--bg); font-size: 1.35rem; }
     footer .nav { justify-content: center; }
-    footer .nav a { color: rgba(245, 239, 227, 0.7); }
+    footer .nav a { color: var(--on-ink-soft); }
     footer .nav a:hover { color: var(--accent-soft); }
-    footer .copyright { font-size: 0.78rem; letter-spacing: 0.04em; color: rgba(245, 239, 227, 0.5); }
+    footer .copyright { font-size: 0.8125rem; color: var(--on-ink-quiet); }
+    html, body { overflow-x: clip; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    footer a:focus-visible { outline-color: var(--accent-soft); }
+    a:active { color: var(--ink); }
+    footer a:active { color: var(--bg); }
+    h1, h2 { text-wrap: balance; }
+    h3, p { text-wrap: pretty; }
   </style>
 </head>
 <body>
@@ -185,9 +190,10 @@
 
   <main>
 
-    <p class="page-eyebrow">Privacy Policy</p>
-    <h1>Privacy at Retail Therapy</h1>
-    <p class="effective">Effective date: <em>05/01/2026</em></p>
+    <header class="page-head">
+      <h1>Privacy at Retail Therapy</h1>
+      <p class="effective">Effective date: <em>05/01/2026</em></p>
+    </header>
 
     <p class="lede">
       Retail Therapy is a simulated shopping app. We've designed it to be one of the most privacy-respecting apps on the App Store: we don't ask for your personal information, we don't collect data about you, and we don't track you across apps or websites.
@@ -229,10 +235,7 @@
     <h2>Changes</h2>
     <p>If this policy changes, we'll update the effective date above. The current version always lives at this URL.</p>
 
-    <a href="/" class="back-link">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-      Back to Retail Therapy
-    </a>
+    <p class="back-link"><a href="/">Back to Retail Therapy</a></p>
 
   </main>
 
